@@ -25,7 +25,7 @@ const url = process.argv[2];
       if (/[▶↗↑⇢→]/.test(t)) add('glyph icon');
     }
     // ---- 2. cross-section data consistency ----
-    const codes = ['CS221','CS229','CS336','CS229M','CS230','CS234','CS224U','CS224N','CME295','CS236'];
+    const codes = ['CS221','CS229','CS336','CS229M','CS230','CS234','CS224U','CS224N','CME295','CS236','CS329Z'];
     codes.forEach(c => {
       const id = 'c-' + c.toLowerCase();
       const tile = document.querySelector('.el[href="#' + id + '"]');
