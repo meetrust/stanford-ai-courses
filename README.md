@@ -89,8 +89,12 @@ python3 -m http.server 8000
 - GitHub 仓库与课程官网链接核对于 2026-11-03；CME295 的 GitHub 链接是课程速查表，CS236 的是课程笔记。<br><sub>GitHub and course website links were checked on 2026-11-03; the CME295 GitHub link is a cheat sheet and the CS236 link is course notes.</sub>
 - CS329Z 是 2026 年秋季首次开设、正在进行的课程，信息核对于 2026-11-15：前 6 讲已有 YouTube 视频，其余陆续发布；官方先修为 CS224N、CS224U、CS224V、CS336 任选其一，或同等的 NLP 基础。<br><sub>CS329Z is a new course running in autumn 2026, checked on 2026-11-15: the first 6 lectures have YouTube videos and the rest are being released; the official prerequisite is any one of CS224N, CS224U, CS224V or CS336, or equivalent NLP background.</sub>
 
-## 同系列 · Companion project
+## 同系列 · Companion projects
 
 [《大模型可视化学习指南》](https://github.com/meetrust/llm-visual-guide)：以 Karpathy 七个开源仓库为主线的大模型从零到一学习手册。[在线访问](https://meetrust.github.io/llm-visual-guide/)
 
 [LLM Zero to One · A Visual Learning Guide](https://github.com/meetrust/llm-visual-guide): a visual guide to building LLMs from scratch, following Karpathy's seven repositories. [Live site](https://meetrust.github.io/llm-visual-guide/)
+
+[《大模型 Attention 架构与技术路线对照》](https://github.com/meetrust/attention-architectures)：11 组国产大模型、22 个模型版本如何给注意力减负，涵盖混合线性、滑动窗口与动态稀疏。[在线访问](https://meetrust.github.io/attention-architectures/)
+
+[Attention Architectures in Chinese LLMs](https://github.com/meetrust/attention-architectures): how 11 Chinese LLM families (22 model versions) make attention cheaper with hybrid linear, sliding-window and dynamic sparse attention. [Live site](https://meetrust.github.io/attention-architectures/)
