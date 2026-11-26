@@ -275,6 +275,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
 .lvl { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: var(--r-pill); font-size: var(--fs-2xs); line-height: 1.2; white-space: nowrap; border: 1px solid var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
 .mfoot { padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--rule); font-size: var(--fs-2xs); color: var(--faint); }
 .mfoot p { margin: 0; max-width: 75ch; }
+.mfoot .nw { white-space: nowrap; }
 
 /* ---------- metro routes ---------- */
 .metro { display: flex; flex-direction: column; gap: var(--sp-4); }
@@ -395,7 +396,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
 
 <header class="nav">
   <div class="wrap nav-in">
-    <div class="brand"><span class="brand-mark">STANFORD · AI CORE · 11</span><span class="brand-name">斯坦福 AI 课程地图</span></div>
+    <div class="brand"><span class="brand-mark">STANFORD&nbsp;· AI CORE&nbsp;· 11</span><span class="brand-name">斯坦福 AI 课程地图</span></div>
     <nav aria-label="页面导航">
       <ol>
         <li><a href="#table"><span class="n">00</span>周期表</a></li>
@@ -416,21 +417,21 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
   <section class="wrap mast" id="table">
     <div class="mast-top">
       <div>
-        <p class="eyebrow rise">Stanford · AI Core Courses · 11</p>
+        <p class="eyebrow rise">Stanford&nbsp;· AI Core Courses&nbsp;· 11</p>
         <h1 class="rise" style="--d:.06s">斯坦福 AI <span class="accent">核心课程</span></h1>
       </div>
       <p class="lead rise" style="--d:.12s">从 CS221 的搜索与推理出发，经过机器学习与深度学习打地基，再分叉进入语言、决策与生成三个方向，最后抵达大语言模型与 AI 智能体工程的前沿。下面的课程周期表按知识轨道排列，越靠后越前沿。</p>
     </div>
     <div class="datastrip rise" style="--d:.18s">
       <div><b>11</b><span>门核心课程</span></div>
-      <div><b>238</b><span>讲 / 视频合计</span></div>
+      <div><b>238</b><span>讲&nbsp;/ 视频合计</span></div>
       <div><b>7</b><span>门有公开视频</span></div>
       <div><b>7</b><span>门有 GitHub 资源（代码、笔记或速查表）</span></div>
       <div><b>7</b><span>条知识轨道</span></div>
     </div>
 
     <figure class="panel ptable-wrap rise" style="--d:.24s; margin-left: 0; margin-right: 0; margin-bottom: 0">
-      <figcaption class="cap"><b>FIG.00 · AI 课程周期表</b><span>按知识轨道排列，越靠后越前沿 · 点击方块查看课程档案</span></figcaption>
+      <figcaption class="cap"><b>FIG.00&nbsp;· AI 课程周期表</b><span>按知识轨道排列，越靠后越前沿&nbsp;· 点击方块查看课程档案</span></figcaption>
       <div class="ptable">
         <div class="pt-col" style="--c: var(--t1); grid-column: 1"><b>T1</b><span>入口</span></div>
         <div class="pt-col" style="--c: var(--t2); grid-column: 2"><b>T2</b><span>机器学习</span></div>
@@ -466,7 +467,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
 
     <div class="graph-grid">
       <figure class="panel" id="depfig" style="margin: 0">
-        <figcaption class="cap"><b>FIG.01 · 课程依赖图谱</b><span><span class="hover-only">悬停高亮依赖链 · </span>点击节点查看课程档案</span></figcaption>
+        <figcaption class="cap"><b>FIG.01&nbsp;· 课程依赖图谱</b><span><span class="hover-only">悬停高亮依赖链&nbsp;· </span>点击节点查看课程档案</span></figcaption>
         <div class="graph-body">
           <div class="cgraph" id="cgraph" role="group" aria-label="11 门课程的学习依赖图，文字版见右侧连线说明">
             <svg class="cg-edges" aria-hidden="true"></svg>
@@ -488,7 +489,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
       <aside class="reader" aria-label="读图说明">
         <div class="panel">
           <h3><span class="tag">KEY</span>图例</h3>
-          <div class="keys"><span>主线 · 建议按顺序学</span><span class="dash">选修或延伸</span></div>
+          <div class="keys"><span>主线&nbsp;· 建议按顺序学</span><span class="dash">选修或延伸</span></div>
           <div class="trackkeys">
             <span class="tk" style="--c: var(--t1)">T1 入口</span><span class="tk" style="--c: var(--t2)">T2 机器学习</span><span class="tk" style="--c: var(--t3)">T3 深度学习</span><span class="tk" style="--c: var(--t4)">T4 自然语言处理</span><span class="tk" style="--c: var(--t5)">T5 强化学习</span><span class="tk" style="--c: var(--t6)">T6 生成模型</span><span class="tk" style="--c: var(--t7)">T7 大模型前沿</span>
           </div>
@@ -542,13 +543,13 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
       <span class="fsep" aria-hidden="true"></span>
       <button class="fbtn" type="button" data-need="video" aria-pressed="false">有公开视频</button>
       <button class="fbtn" type="button" data-need="code" aria-pressed="false">有代码仓库</button>
-      <span class="fcount" id="fcount" aria-live="polite">显示 11 / 11</span>
+      <span class="fcount" id="fcount" aria-live="polite">显示 11&nbsp;/ 11</span>
     </div>
 
     <div class="dossiers" id="dossiers">
 
       <article class="dos" id="c-cs221" data-group="base" data-video="1" data-code="1" style="--c: var(--t1)">
-        <div class="dos-id"><span class="dos-no">NO.01</span><h3><span class="code">CS221</span><span class="cn">人工智能</span></h3><span class="track-chip">T1 · 入口</span></div>
+        <div class="dos-id"><span class="dos-no">NO.01</span><h3><span class="code">CS221</span><span class="cn">人工智能</span></h3><span class="track-chip">T1&nbsp;· 入口</span></div>
         <div class="dos-main">
           <p class="desc">AI 通识入口：搜索、马尔可夫决策过程、博弈、约束满足、贝叶斯网络与逻辑，再配上机器学习基础，建立“建模、推理、学习”的整体框架。</p>
           <dl class="specs"><div><dt>TERM</dt><dd>2025 秋</dd></div><div><dt>UNITS</dt><dd>20 讲</dd></div><div><dt>NOTE</dt><dd>可执行讲义</dd></div></dl>
@@ -561,7 +562,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
       </article>
 
       <article class="dos" id="c-cs229" data-group="base" data-video="0" data-code="0" style="--c: var(--t2)">
-        <div class="dos-id"><span class="dos-no">NO.02</span><h3><span class="code">CS229</span><span class="cn">机器学习</span></h3><span class="track-chip">T2 · 机器学习</span></div>
+        <div class="dos-id"><span class="dos-no">NO.02</span><h3><span class="code">CS229</span><span class="cn">机器学习</span></h3><span class="track-chip">T2&nbsp;· 机器学习</span></div>
         <div class="dos-main">
           <p class="desc">经典机器学习主干：线性与逻辑回归、广义线性模型、生成式学习、核方法与 SVM、神经网络入门，以及聚类、EM、PCA 等无监督方法。</p>
           <dl class="specs"><div><dt>TERM</dt><dd>2026 春</dd></div><div><dt>UNITS</dt><dd>20 讲</dd></div><div><dt>NOTE</dt><dd>经典 ML 课程</dd></div></dl>
@@ -574,7 +575,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
       </article>
 
       <article class="dos" id="c-cs336" data-group="t7" data-video="1" data-code="1" style="--c: var(--t7)">
-        <div class="dos-id"><span class="dos-no">NO.03</span><h3><span class="code">CS336</span><span class="cn">从零构建语言模型</span></h3><span class="track-chip">T7 · 大模型前沿</span></div>
+        <div class="dos-id"><span class="dos-no">NO.03</span><h3><span class="code">CS336</span><span class="cn">从零构建语言模型</span></h3><span class="track-chip">T7&nbsp;· 大模型前沿</span></div>
         <div class="dos-main">
           <p class="desc">亲手走完语言模型全流程：分词器、Transformer 架构、GPU 与 kernel、并行训练、scaling laws、数据处理、推理与对齐。</p>
           <dl class="specs"><div><dt>TERM</dt><dd>2025</dd></div><div><dt>UNITS</dt><dd>17 视频</dd></div><div><dt>NOTE</dt><dd>代码化讲义</dd></div></dl>
@@ -587,7 +588,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
       </article>
 
       <article class="dos" id="c-cs229m" data-group="base" data-video="0" data-code="0" style="--c: var(--t2)">
-        <div class="dos-id"><span class="dos-no">NO.04</span><h3><span class="code">CS229M</span><span class="cn">机器学习理论</span></h3><span class="track-chip">T2 · 机器学习 · 选修</span></div>
+        <div class="dos-id"><span class="dos-no">NO.04</span><h3><span class="code">CS229M</span><span class="cn">机器学习理论</span></h3><span class="track-chip">T2&nbsp;· 机器学习&nbsp;· 选修</span></div>
         <div class="dos-main">
           <p class="desc">机器学习的数学理论：泛化界、一致收敛、Rademacher 复杂度、隐式正则化，以及深度学习理论中的开放问题。</p>
           <dl class="specs"><div><dt>TERM</dt><dd>2021 秋</dd></div><div><dt>UNITS</dt><dd>20 讲</dd></div><div><dt>NOTE</dt><dd>ML 数学理论</dd></div></dl>
@@ -600,7 +601,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
       </article>
 
       <article class="dos" id="c-cs230" data-group="base" data-video="1" data-code="1" style="--c: var(--t3)">
-        <div class="dos-id"><span class="dos-no">NO.05</span><h3><span class="code">CS230</span><span class="cn">深度学习</span></h3><span class="track-chip">T3 · 深度学习</span></div>
+        <div class="dos-id"><span class="dos-no">NO.05</span><h3><span class="code">CS230</span><span class="cn">深度学习</span></h3><span class="track-chip">T3&nbsp;· 深度学习</span></div>
         <div class="dos-main">
           <p class="desc">深度学习的系统入门：神经网络、优化与正则化、卷积网络、序列模型，以及深度学习项目从数据到部署的完整策略。</p>
           <dl class="specs"><div><dt>TERM</dt><dd>2025 秋</dd></div><div><dt>UNITS</dt><dd>10 讲</dd></div><div><dt>NOTE</dt><dd>吴恩达主讲，示例代码</dd></div></dl>
@@ -608,12 +609,12 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
         </div>
         <div class="dos-act">
           <a class="btn video" href="https://cs230.stanford.edu/lecture" target="_blank" rel="noopener"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span><span class="lbl">视频课<small>课程官网</small></span><span class="ext"><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></a>
-          <a class="btn" href="https://github.com/cs230-stanford/cs230-code-examples" target="_blank" rel="noopener"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><span class="lbl">GitHub 仓库<small>PyTorch · TensorFlow</small></span><span class="ext"><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></a>
+          <a class="btn" href="https://github.com/cs230-stanford/cs230-code-examples" target="_blank" rel="noopener"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><span class="lbl">GitHub 仓库<small>PyTorch&nbsp;· TensorFlow</small></span><span class="ext"><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></a>
         </div>
       </article>
 
       <article class="dos" id="c-cs234" data-group="t5" data-video="0" data-code="0" style="--c: var(--t5)">
-        <div class="dos-id"><span class="dos-no">NO.06</span><h3><span class="code">CS234</span><span class="cn">强化学习</span></h3><span class="track-chip">T5 · 强化学习</span></div>
+        <div class="dos-id"><span class="dos-no">NO.06</span><h3><span class="code">CS234</span><span class="cn">强化学习</span></h3><span class="track-chip">T5&nbsp;· 强化学习</span></div>
         <div class="dos-main">
           <p class="desc">强化学习核心算法：MDP 与动态规划、蒙特卡洛与时序差分、Q-learning、策略梯度与 Actor-Critic、探索与离线强化学习。</p>
           <dl class="specs"><div><dt>TERM</dt><dd>2024</dd></div><div><dt>UNITS</dt><dd>16 视频</dd></div><div><dt>NOTE</dt><dd>RL 核心算法</dd></div></dl>
@@ -626,7 +627,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
       </article>
 
       <article class="dos" id="c-cs224u" data-group="t4" data-video="1" data-code="1" style="--c: var(--t4)">
-        <div class="dos-id"><span class="dos-no">NO.07</span><h3><span class="code">CS224U</span><span class="cn">自然语言理解</span></h3><span class="track-chip">T4 · 自然语言处理</span></div>
+        <div class="dos-id"><span class="dos-no">NO.07</span><h3><span class="code">CS224U</span><span class="cn">自然语言理解</span></h3><span class="track-chip">T4&nbsp;· 自然语言处理</span></div>
         <div class="dos-main">
           <p class="desc">以项目为导向的 NLU：向量空间与上下文表示、情感分析、检索与上下文学习、模型评测与可解释性，最终完成一个研究型项目。</p>
           <dl class="specs"><div><dt>TERM</dt><dd>春季</dd></div><div><dt>UNITS</dt><dd>63 视频</dd></div><div><dt>NOTE</dt><dd>NLU 项目实践</dd></div></dl>
@@ -639,7 +640,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
       </article>
 
       <article class="dos" id="c-cs224n" data-group="t4" data-video="1" data-code="0" style="--c: var(--t4)">
-        <div class="dos-id"><span class="dos-no">NO.08</span><h3><span class="code">CS224N</span><span class="cn">深度学习 NLP</span></h3><span class="track-chip">T4 · 自然语言处理</span></div>
+        <div class="dos-id"><span class="dos-no">NO.08</span><h3><span class="code">CS224N</span><span class="cn">深度学习 NLP</span></h3><span class="track-chip">T4&nbsp;· 自然语言处理</span></div>
         <div class="dos-main">
           <p class="desc">Manning 主讲：词向量、反向传播、RNN 与 LSTM、注意力与 Transformer、预训练与后训练，打通从经典 NLP 到大语言模型的主线。</p>
           <dl class="specs"><div><dt>TERM</dt><dd>2024</dd></div><div><dt>UNITS</dt><dd>23 视频</dd></div><div><dt>NOTE</dt><dd>Manning 神课</dd></div></dl>
@@ -652,7 +653,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
       </article>
 
       <article class="dos" id="c-cme295" data-group="t7" data-video="1" data-code="1" style="--c: var(--t7)">
-        <div class="dos-id"><span class="dos-no">NO.09</span><h3><span class="code">CME295</span><span class="cn">Transformer 与大语言模型</span></h3><span class="track-chip">T7 · 大模型前沿</span></div>
+        <div class="dos-id"><span class="dos-no">NO.09</span><h3><span class="code">CME295</span><span class="cn">Transformer 与大语言模型</span></h3><span class="track-chip">T7&nbsp;· 大模型前沿</span></div>
         <div class="dos-main">
           <p class="desc">从 Transformer 到大模型全景：注意力变体与位置编码、预训练、SFT 与 LoRA、偏好调优（RLHF、DPO）、推理模型、Agent 与评测。</p>
           <dl class="specs"><div><dt>TERM</dt><dd>2025</dd></div><div><dt>UNITS</dt><dd>12 视频</dd></div><div><dt>NOTE</dt><dd>大模型前沿</dd></div></dl>
@@ -665,7 +666,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
       </article>
 
       <article class="dos" id="c-cs236" data-group="t6" data-video="0" data-code="1" style="--c: var(--t6)">
-        <div class="dos-id"><span class="dos-no">NO.10</span><h3><span class="code">CS236</span><span class="cn">深度生成模型</span></h3><span class="track-chip">T6 · 生成模型</span></div>
+        <div class="dos-id"><span class="dos-no">NO.10</span><h3><span class="code">CS236</span><span class="cn">深度生成模型</span></h3><span class="track-chip">T6&nbsp;· 生成模型</span></div>
         <div class="dos-main">
           <p class="desc">生成模型原理：自回归模型、变分自编码器、归一化流、GAN、能量模型，以及基于分数的扩散模型。</p>
           <dl class="specs"><div><dt>TERM</dt><dd>2023</dd></div><div><dt>UNITS</dt><dd>18 视频</dd></div><div><dt>NOTE</dt><dd>生成模型原理</dd></div></dl>
@@ -677,7 +678,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
         </div>
       </article>
       <article class="dos" id="c-cs329z" data-group="t7" data-video="1" data-code="1" style="--c: var(--t7)">
-        <div class="dos-id"><span class="dos-no">NO.11</span><h3><span class="code">CS329Z</span><span class="cn">AI 智能体工程</span></h3><span class="track-chip">T7 · 大模型前沿</span></div>
+        <div class="dos-id"><span class="dos-no">NO.11</span><h3><span class="code">CS329Z</span><span class="cn">AI 智能体工程</span></h3><span class="track-chip">T7&nbsp;· 大模型前沿</span></div>
         <div class="dos-main">
           <p class="desc">把 AI 智能体当作工程系统来构建：RAG 与工具调用、框架与设计模式、记忆与多智能体、优化、数据、评测与安全，最后落到编程智能体与个人智能体。</p>
           <dl class="specs"><div><dt>TERM</dt><dd>2026 秋</dd></div><div><dt>UNITS</dt><dd>19 讲</dd></div><div><dt>NOTE</dt><dd>首次开设，进行中</dd></div></dl>
@@ -702,12 +703,12 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
     </header>
     <div class="panel tbl">
       <table>
-        <thead><tr><th scope="col">课程</th><th scope="col">名称</th><th scope="col">轨道</th><th scope="col">学期</th><th scope="col">讲 / 视频</th><th scope="col">视频课</th><th scope="col">代码仓库</th><th scope="col">备注</th></tr></thead>
+        <thead><tr><th scope="col">课程</th><th scope="col">名称</th><th scope="col">轨道</th><th scope="col">学期</th><th scope="col">讲&nbsp;/ 视频</th><th scope="col">视频课</th><th scope="col">代码仓库</th><th scope="col">备注</th></tr></thead>
         <tbody>
           <tr style="--c: var(--t1)"><th scope="row">CS221</th><td>人工智能</td><td><span class="lvl">T1 入口</span></td><td>2025 秋</td><td class="units"><span class="ub" style="--v: 31.7"><i></i></span>20 讲</td><td><a class="st v" href="https://www.youtube.com/playlist?list=PLoROMvodv4rMeDqwS1yFl3j3sR_-MQNEN" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>YouTube<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/stanford-cs221/autumn2025-lectures" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>可执行讲义</td></tr>
           <tr style="--c: var(--t2)"><th scope="row">CS229</th><td>机器学习</td><td><span class="lvl">T2 机器学习</span></td><td>2026 春</td><td class="units"><span class="ub" style="--v: 31.7"><i></i></span>20 讲</td><td><span class="st no">暂无</span></td><td><span class="st no">暂无</span></td><td>经典 ML 课程</td></tr>
           <tr style="--c: var(--t7)"><th scope="row">CS336</th><td>从零构建语言模型</td><td><span class="lvl">T7 大模型前沿</span></td><td>2025</td><td class="units"><span class="ub" style="--v: 27"><i></i></span>17 视频</td><td><a class="st v" href="https://www.youtube.com/playlist?list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>YouTube<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/stanford-cs336/lectures" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>代码化讲义</td></tr>
-          <tr style="--c: var(--t2)"><th scope="row">CS229M</th><td>机器学习理论</td><td><span class="lvl">T2 机器学习 · 选修</span></td><td>2021 秋</td><td class="units"><span class="ub" style="--v: 31.7"><i></i></span>20 讲</td><td><span class="st no">暂无</span></td><td><span class="st no">暂无</span></td><td>ML 数学理论</td></tr>
+          <tr style="--c: var(--t2)"><th scope="row">CS229M</th><td>机器学习理论</td><td><span class="lvl">T2 机器学习&nbsp;· 选修</span></td><td>2021 秋</td><td class="units"><span class="ub" style="--v: 31.7"><i></i></span>20 讲</td><td><span class="st no">暂无</span></td><td><span class="st no">暂无</span></td><td>ML 数学理论</td></tr>
           <tr style="--c: var(--t3)"><th scope="row">CS230</th><td>深度学习</td><td><span class="lvl">T3 深度学习</span></td><td>2025 秋</td><td class="units"><span class="ub" style="--v: 15.9"><i></i></span>10 讲</td><td><a class="st v" href="https://cs230.stanford.edu/lecture" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>官网<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/cs230-stanford/cs230-code-examples" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>吴恩达主讲，示例代码</td></tr>
           <tr style="--c: var(--t5)"><th scope="row">CS234</th><td>强化学习</td><td><span class="lvl">T5 强化学习</span></td><td>2024</td><td class="units"><span class="ub" style="--v: 25.4"><i></i></span>16 视频</td><td><span class="st no">暂无</span></td><td><span class="st no">暂无</span></td><td>RL 核心算法</td></tr>
           <tr style="--c: var(--t4)"><th scope="row">CS224U</th><td>自然语言理解</td><td><span class="lvl">T4 自然语言处理</span></td><td>春季</td><td class="units"><span class="ub" style="--v: 100"><i></i></span>63 视频</td><td><a class="st v" href="https://www.youtube.com/playlist?list=PLoROMvodv4rOwvldxftJTmoR3kRcWkJBp" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>YouTube<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/cgpotts/cs224u" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>NLU 项目实践</td></tr>
@@ -717,7 +718,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
           <tr style="--c: var(--t7)"><th scope="row">CS329Z</th><td>AI 智能体工程</td><td><span class="lvl">T7 大模型前沿</span></td><td>2026 秋</td><td class="units"><span class="ub" style="--v: 30.2"><i></i></span>19 讲</td><td><a class="st v" href="https://cs329z.stanford.edu/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>官网<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/cs329z" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>首次开设，进行中</td></tr>
         </tbody>
       </table>
-      <div class="mfoot"><p>条形以最多的 63 为满格。“讲”与“视频”单位不同：CS224U 的 63 个视频是短小的主题单元，不代表课时最长。</p></div>
+      <div class="mfoot"><p>条形以最多的 63 为满格。“讲”与“视频”单位不同：CS224U 的 63 个视频是短小的<span class="nw">主题单元，</span><span class="nw">不代表课时最长。</span></p></div>
     </div>
   </section>
 
@@ -742,7 +743,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
         </ol>
       </div>
       <div class="panel line" style="--c: var(--t5)">
-        <div class="line-head"><span class="tag">DECISION · ROBOTICS</span><h3>决策与具身智能</h3><p>以强化学习为核心，衔接机器人控制与大模型对齐（RLHF）。</p></div>
+        <div class="line-head"><span class="tag">DECISION&nbsp;· ROBOTICS</span><h3>决策与具身智能</h3><p>以强化学习为核心，衔接机器人控制与大模型对齐（RLHF）。</p></div>
         <ol class="stops">
           <li style="--s: var(--t1)"><a href="#c-cs221"><i></i><span><b>CS221</b><small>人工智能</small></span></a></li>
           <li style="--s: var(--t2)"><a href="#c-cs229"><i></i><span><b>CS229</b><small>机器学习</small></span></a></li>
@@ -780,7 +781,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
     </header>
     <div class="panel">
       <ul class="notes">
-        <li>学期、讲数 / 视频数与备注沿用原始课程清单；课程依赖关系是按知识层次给出的学习顺序建议，并非学校规定的先修要求。</li>
+        <li>学期、讲数&nbsp;/ 视频数与备注沿用原始课程清单；课程依赖关系是按知识层次给出的学习顺序建议，并非学校规定的先修要求。</li>
         <li>GitHub 仓库与课程官网链接核对于 2026-11-03：CS221 的仓库已改名为 <code>stanford-cs221/lectures</code>，原链接会自动跳转。</li>
         <li>CS230 与 CME295 的课程视频发布在课程官网，按钮直接指向 cs230.stanford.edu/lecture 与 cme295.stanford.edu。</li>
         <li>CME295 的 GitHub 链接是课程速查表，CS236 的链接是课程笔记，都不是作业代码仓库。</li>
@@ -788,7 +789,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
         <li>CS329Z 官方先修为 CS224N、CS224U、CS224V、CS336 任选其一，或同等的 NLP 基础；图谱以 CS224N 为主线，CS224U 与 CS336 画作虚线，CS224V 不在本地图收录范围内。</li>
       </ul>
     </div>
-    <p class="end"><span class="nw">斯坦福 AI 课程地图</span> · <span class="nw">与《大模型可视化学习指南》同一设计系列</span> · <span class="nw">链接核对于 2026-11-03</span> · <span class="nw">CS329Z 核对于 2026-11-15</span></p>
+    <p class="end"><span class="nw">斯坦福 AI 课程地图</span>&nbsp;· <span class="nw">与《大模型可视化学习指南》同一设计系列</span>&nbsp;· <span class="nw">链接核对于 2026-11-03</span>&nbsp;· <span class="nw">CS329Z 核对于 2026-11-15</span></p>
   </section>
 </main>
 
@@ -814,7 +815,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
       r.hidden = !ok;
       if (ok) shown++;
     });
-    count.textContent = "显示 " + shown + " / " + rows.length;
+    count.textContent = "显示 " + shown + "\u00a0/ " + rows.length;
     empty.classList.toggle("show", shown === 0);
   }
   function resetFilters() {
