@@ -265,6 +265,12 @@ main { padding-bottom: var(--sp-9); }
 
 /* ---------- matrix ---------- */
 .tbl { overflow-x: auto; }
+/* Tight Surface ScrollFade: a 24px fade on the side that still has content; the left one starts at the sticky first column */
+.scroll-fade { position: relative; min-width: 0; }
+.scroll-fade::before, .scroll-fade::after { content: ""; position: absolute; z-index: 2; top: 1px; bottom: 1px; width: var(--sp-5); pointer-events: none; opacity: 0; transition: opacity var(--dur) var(--ease); }
+.scroll-fade::before { left: var(--fade-start, 1px); background: linear-gradient(90deg, var(--fade-bg, var(--panel)), transparent); }
+.scroll-fade::after { right: 1px; border-radius: 0 var(--fade-r, 15px) var(--fade-r, 15px) 0; background: linear-gradient(270deg, var(--fade-bg, var(--panel)), transparent); }
+.scroll-fade[data-more~="start"]::before, .scroll-fade[data-more~="end"]::after { opacity: 1; }
 table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); line-height: 1.6; }
 thead th { text-align: left; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-2xs); letter-spacing: .1em; color: var(--amber); background: var(--panel-2); padding: var(--sp-3) 14px; white-space: nowrap; border-bottom: 1px solid var(--rule); }
 tbody td, tbody th { padding: var(--sp-3) 14px; border-bottom: 1px solid rgba(36, 48, 73, .7); text-align: left; vertical-align: middle; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -390,6 +396,7 @@ a.st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, tra
   .ub i { forced-color-adjust: none; }
   /* the pressed filter is an amber fill, which the theme repaints too: use the system highlight (TS v2.6.1) */
   .fbtn[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .scroll-fade::before, .scroll-fade::after { display: none; }
 }
 /* PauseMotion（v2.6.0）：一个按钮暂停全页的循环动画（连线流动、脉冲）；只停循环，不停入场。
    页面自己的 CSS 循环加 data-loop，按下时 html[data-motion="paused"] 让它们停在当前帧 */
@@ -725,24 +732,26 @@ html[data-motion="paused"] :is([data-loop], [data-loop] *) { animation-play-stat
       <h2>对比矩阵<small>一眼看清学期、体量与资源；窄屏可横向滑动，首列固定。</small></h2>
       <span class="sh-meta">Side by Side</span>
     </header>
-    <div class="panel tbl" data-scroll-name="对比矩阵表">
-      <table>
-        <thead><tr><th scope="col">课程</th><th scope="col">名称</th><th scope="col">轨道</th><th scope="col">学期</th><th scope="col">讲&nbsp;/ 视频</th><th scope="col">视频课</th><th scope="col">代码仓库</th><th scope="col">备注</th></tr></thead>
-        <tbody>
-          <tr style="--c: var(--t1)"><th scope="row">CS221</th><td>人工智能</td><td><span class="lvl">T1 入口</span></td><td>2025 秋</td><td class="units"><span class="ub" style="--v: 31.7"><i></i></span>20 讲</td><td><a class="st v" href="https://www.youtube.com/playlist?list=PLoROMvodv4rMeDqwS1yFl3j3sR_-MQNEN" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>YouTube<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/stanford-cs221/autumn2025-lectures" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>可执行讲义</td></tr>
-          <tr style="--c: var(--t2)"><th scope="row">CS229</th><td>机器学习</td><td><span class="lvl">T2 机器学习</span></td><td>2026 春</td><td class="units"><span class="ub" style="--v: 31.7"><i></i></span>20 讲</td><td><span class="st no">暂无</span></td><td><span class="st no">暂无</span></td><td>经典 ML 课程</td></tr>
-          <tr style="--c: var(--t7)"><th scope="row">CS336</th><td>从零构建语言模型</td><td><span class="lvl">T7 大模型前沿</span></td><td>2025</td><td class="units"><span class="ub" style="--v: 27"><i></i></span>17 视频</td><td><a class="st v" href="https://www.youtube.com/playlist?list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>YouTube<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/stanford-cs336/lectures" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>代码化讲义</td></tr>
-          <tr style="--c: var(--t2)"><th scope="row">CS229M</th><td>机器学习理论</td><td><span class="lvl">T2 机器学习&nbsp;· 选修</span></td><td>2021 秋</td><td class="units"><span class="ub" style="--v: 31.7"><i></i></span>20 讲</td><td><span class="st no">暂无</span></td><td><span class="st no">暂无</span></td><td>ML 数学理论</td></tr>
-          <tr style="--c: var(--t3)"><th scope="row">CS230</th><td>深度学习</td><td><span class="lvl">T3 深度学习</span></td><td>2025 秋</td><td class="units"><span class="ub" style="--v: 15.9"><i></i></span>10 讲</td><td><a class="st v" href="https://cs230.stanford.edu/lecture" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>官网<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/cs230-stanford/cs230-code-examples" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>吴恩达主讲，示例代码</td></tr>
-          <tr style="--c: var(--t5)"><th scope="row">CS234</th><td>强化学习</td><td><span class="lvl">T5 强化学习</span></td><td>2024</td><td class="units"><span class="ub" style="--v: 25.4"><i></i></span>16 视频</td><td><span class="st no">暂无</span></td><td><span class="st no">暂无</span></td><td>RL 核心算法</td></tr>
-          <tr style="--c: var(--t4)"><th scope="row">CS224U</th><td>自然语言理解</td><td><span class="lvl">T4 自然语言处理</span></td><td>春季</td><td class="units"><span class="ub" style="--v: 100"><i></i></span>63 视频</td><td><a class="st v" href="https://www.youtube.com/playlist?list=PLoROMvodv4rOwvldxftJTmoR3kRcWkJBp" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>YouTube<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/cgpotts/cs224u" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>NLU 项目实践</td></tr>
-          <tr style="--c: var(--t4)"><th scope="row">CS224N</th><td>深度学习 NLP</td><td><span class="lvl">T4 自然语言处理</span></td><td>2024</td><td class="units"><span class="ub" style="--v: 36.5"><i></i></span>23 视频</td><td><a class="st v" href="https://youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>YouTube<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><span class="st no">暂无</span></td><td>Manning 神课</td></tr>
-          <tr style="--c: var(--t7)"><th scope="row">CME295</th><td>Transformer 与大语言模型</td><td><span class="lvl">T7 大模型前沿</span></td><td>2025</td><td class="units"><span class="ub" style="--v: 19"><i></i></span>12 视频</td><td><a class="st v" href="https://cme295.stanford.edu/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>官网<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/afshinea/stanford-cme-295-transformers-large-language-models" target="_blank" rel="noopener">速查表<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>大模型前沿</td></tr>
-          <tr style="--c: var(--t6)"><th scope="row">CS236</th><td>深度生成模型</td><td><span class="lvl">T6 生成模型</span></td><td>2023</td><td class="units"><span class="ub" style="--v: 28.6"><i></i></span>18 视频</td><td><span class="st no">暂无</span></td><td><a class="st g" href="https://github.com/deepgenerativemodels/notes" target="_blank" rel="noopener">笔记<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>生成模型原理</td></tr>
-          <tr style="--c: var(--t7)"><th scope="row">CS329Z</th><td>AI 智能体工程</td><td><span class="lvl">T7 大模型前沿</span></td><td>2026 秋</td><td class="units"><span class="ub" style="--v: 30.2"><i></i></span>19 讲</td><td><a class="st v" href="https://cs329z.stanford.edu/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>官网<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/cs329z" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>首次开设，进行中</td></tr>
-        </tbody>
-      </table>
-      <div class="mfoot"><p>条形以最多的 63 为满格。“讲”与“视频”单位不同：CS224U 的 63 个视频是短小的<span class="nw">主题单元，</span><span class="nw">不代表课时最长。</span></p></div>
+    <div class="scroll-fade">
+      <div class="panel tbl" data-scroll-name="对比矩阵表">
+        <table>
+          <thead><tr><th scope="col">课程</th><th scope="col">名称</th><th scope="col">轨道</th><th scope="col">学期</th><th scope="col">讲&nbsp;/ 视频</th><th scope="col">视频课</th><th scope="col">代码仓库</th><th scope="col">备注</th></tr></thead>
+          <tbody>
+            <tr style="--c: var(--t1)"><th scope="row">CS221</th><td>人工智能</td><td><span class="lvl">T1 入口</span></td><td>2025 秋</td><td class="units"><span class="ub" style="--v: 31.7"><i></i></span>20 讲</td><td><a class="st v" href="https://www.youtube.com/playlist?list=PLoROMvodv4rMeDqwS1yFl3j3sR_-MQNEN" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>YouTube<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/stanford-cs221/autumn2025-lectures" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>可执行讲义</td></tr>
+            <tr style="--c: var(--t2)"><th scope="row">CS229</th><td>机器学习</td><td><span class="lvl">T2 机器学习</span></td><td>2026 春</td><td class="units"><span class="ub" style="--v: 31.7"><i></i></span>20 讲</td><td><span class="st no">暂无</span></td><td><span class="st no">暂无</span></td><td>经典 ML 课程</td></tr>
+            <tr style="--c: var(--t7)"><th scope="row">CS336</th><td>从零构建语言模型</td><td><span class="lvl">T7 大模型前沿</span></td><td>2025</td><td class="units"><span class="ub" style="--v: 27"><i></i></span>17 视频</td><td><a class="st v" href="https://www.youtube.com/playlist?list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>YouTube<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/stanford-cs336/lectures" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>代码化讲义</td></tr>
+            <tr style="--c: var(--t2)"><th scope="row">CS229M</th><td>机器学习理论</td><td><span class="lvl">T2 机器学习&nbsp;· 选修</span></td><td>2021 秋</td><td class="units"><span class="ub" style="--v: 31.7"><i></i></span>20 讲</td><td><span class="st no">暂无</span></td><td><span class="st no">暂无</span></td><td>ML 数学理论</td></tr>
+            <tr style="--c: var(--t3)"><th scope="row">CS230</th><td>深度学习</td><td><span class="lvl">T3 深度学习</span></td><td>2025 秋</td><td class="units"><span class="ub" style="--v: 15.9"><i></i></span>10 讲</td><td><a class="st v" href="https://cs230.stanford.edu/lecture" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>官网<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/cs230-stanford/cs230-code-examples" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>吴恩达主讲，示例代码</td></tr>
+            <tr style="--c: var(--t5)"><th scope="row">CS234</th><td>强化学习</td><td><span class="lvl">T5 强化学习</span></td><td>2024</td><td class="units"><span class="ub" style="--v: 25.4"><i></i></span>16 视频</td><td><span class="st no">暂无</span></td><td><span class="st no">暂无</span></td><td>RL 核心算法</td></tr>
+            <tr style="--c: var(--t4)"><th scope="row">CS224U</th><td>自然语言理解</td><td><span class="lvl">T4 自然语言处理</span></td><td>春季</td><td class="units"><span class="ub" style="--v: 100"><i></i></span>63 视频</td><td><a class="st v" href="https://www.youtube.com/playlist?list=PLoROMvodv4rOwvldxftJTmoR3kRcWkJBp" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>YouTube<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/cgpotts/cs224u" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>NLU 项目实践</td></tr>
+            <tr style="--c: var(--t4)"><th scope="row">CS224N</th><td>深度学习 NLP</td><td><span class="lvl">T4 自然语言处理</span></td><td>2024</td><td class="units"><span class="ub" style="--v: 36.5"><i></i></span>23 视频</td><td><a class="st v" href="https://youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>YouTube<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><span class="st no">暂无</span></td><td>Manning 神课</td></tr>
+            <tr style="--c: var(--t7)"><th scope="row">CME295</th><td>Transformer 与大语言模型</td><td><span class="lvl">T7 大模型前沿</span></td><td>2025</td><td class="units"><span class="ub" style="--v: 19"><i></i></span>12 视频</td><td><a class="st v" href="https://cme295.stanford.edu/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>官网<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/afshinea/stanford-cme-295-transformers-large-language-models" target="_blank" rel="noopener">速查表<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>大模型前沿</td></tr>
+            <tr style="--c: var(--t6)"><th scope="row">CS236</th><td>深度生成模型</td><td><span class="lvl">T6 生成模型</span></td><td>2023</td><td class="units"><span class="ub" style="--v: 28.6"><i></i></span>18 视频</td><td><span class="st no">暂无</span></td><td><a class="st g" href="https://github.com/deepgenerativemodels/notes" target="_blank" rel="noopener">笔记<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>生成模型原理</td></tr>
+            <tr style="--c: var(--t7)"><th scope="row">CS329Z</th><td>AI 智能体工程</td><td><span class="lvl">T7 大模型前沿</span></td><td>2026 秋</td><td class="units"><span class="ub" style="--v: 30.2"><i></i></span>19 讲</td><td><a class="st v" href="https://cs329z.stanford.edu/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>官网<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td><a class="st g" href="https://github.com/cs329z" target="_blank" rel="noopener">GitHub<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></td><td>首次开设，进行中</td></tr>
+          </tbody>
+        </table>
+        <div class="mfoot"><p>条形以最多的 63 为满格。“讲”与“视频”单位不同：CS224U 的 63 个视频是短小的<span class="nw">主题单元，</span><span class="nw">不代表课时最长。</span></p></div>
+      </div>
     </div>
   </section>
 
@@ -832,43 +841,109 @@ html[data-motion="paused"] :is([data-loop], [data-loop] *) { animation-play-stat
   var rows = Array.prototype.slice.call(document.querySelectorAll(".dos"));
   var count = document.getElementById("fcount");
   var empty = document.getElementById("empty");
-  function applyFilters() {
-    var shown = 0;
-    rows.forEach(function (r) {
-      var ok = (group === "all" || r.dataset.group === group) && (!needs.video || r.dataset.video === "1") && (!needs.code || r.dataset.code === "1");
-      r.hidden = !ok;
-      if (ok) shown++;
-    });
-    count.textContent = "显示 " + shown + "\u00a0/ " + rows.length;
-    empty.classList.toggle("show", shown === 0);
+  function matches(r) {
+    return (group === "all" || r.dataset.group === group) && (!needs.video || r.dataset.video === "1") && (!needs.code || r.dataset.code === "1");
   }
-  function resetFilters() {
+  /* Tight Surface Reflow: exit → move (FLIP) → enter, the entering rows nearest the pressed button first.
+     Durations, easing, shift and stagger come from the tokens; reduced motion (checked live) or `instant` jumps to the result. */
+  var reduceMq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  function ms(n) { var v = token(n); return /ms$/.test(v) ? parseFloat(v) : parseFloat(v) * 1000; }
+  var DUR = ms("--dur"), STAGGER = ms("--stagger"), STAGGER_MAX = ms("--stagger-max"), EASE = token("--ease");
+  var SHIFT = parseFloat(token("--enter-shift")), FROM = parseFloat(token("--enter-opacity"));
+  var items = rows.concat([empty]), run = 0, exiting = new Map();   // exiting: element -> its running fade-out
+  function isShown(el) { return el === empty ? empty.classList.contains("show") : !el.hidden; }
+  function setShown(el, on) { if (el === empty) empty.classList.toggle("show", on); else el.hidden = !on; }
+  function after(t) { return new Promise(function (r) { setTimeout(r, t); }); }
+  function applyFilters(origin, instant) {
+    var id = ++run, shown = rows.filter(matches).length;
+    function keep(el) { return el === empty ? shown === 0 : matches(el); }
+    // interrupted: start again from the current layout; a row still leaving keeps fading (no flash back),
+    // a row caught half-faded but kept fades back from where it is
+    var opacity = new Map(items.map(function (el) { return [el, isShown(el) ? parseFloat(getComputedStyle(el).opacity) : 1]; }));
+    items.forEach(function (el) {
+      var exit = isShown(el) && !keep(el) ? exiting.get(el) : undefined;
+      if (el.getAnimations) el.getAnimations().forEach(function (a) { if (a !== exit) a.cancel(); });
+      if (!exit) exiting.delete(el);
+      el.style.visibility = "";
+    });
+    var leaving = items.filter(function (el) { return isShown(el) && !keep(el); });
+    var staying = items.filter(function (el) { return isShown(el) && keep(el); });
+    var entering = items.filter(function (el) { return !isShown(el) && keep(el); });
+    function swap() {
+      leaving.forEach(function (el) { setShown(el, false); if (el.getAnimations) el.getAnimations().forEach(function (a) { a.cancel(); }); exiting.delete(el); });
+      entering.forEach(function (el) { setShown(el, true); });
+      count.textContent = "显示 " + shown + "\u00a0/ " + rows.length;
+    }
+    if (instant || reduceMq.matches || !origin || !empty.animate) { swap(); return; }
+    // 1. exit
+    staying.forEach(function (el) {
+      var o = opacity.get(el);
+      if (o < 0.99) el.animate([{ opacity: o }, { opacity: 1 }], { duration: DUR, easing: EASE });
+    });
+    var exit = Promise.all(leaving.map(function (el) {
+      if (!exiting.has(el)) exiting.set(el, el.animate([{ opacity: opacity.get(el) }, { opacity: 0 }], { duration: DUR, easing: EASE, fill: "forwards" }));
+      return exiting.get(el).finished.catch(function () {});
+    }));
+    exit.then(function () {
+      if (id !== run) return;
+      // 2. move: record the old positions, swap the layout, offset back, then ease to zero
+      var before = staying.map(function (el) { return el.getBoundingClientRect(); });
+      swap();
+      entering.forEach(function (el) { el.style.visibility = "hidden"; });
+      var moved = false;
+      staying.forEach(function (el, i) {
+        var a = before[i], b = el.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+        if (Math.abs(dx) + Math.abs(dy) < 1) return;
+        moved = true;
+        el.animate([{ transform: "translate(" + dx + "px, " + dy + "px)" }, { transform: "none" }], { duration: DUR, easing: EASE });
+      });
+      return (moved ? after(DUR) : Promise.resolve()).then(function () {
+        if (id !== run) return;
+        // 3. enter, nearest to the pressed button first; the whole group within stagger-max
+        var o = origin.getBoundingClientRect(), ox = o.left + o.width / 2, oy = o.top + o.height / 2;
+        function dist(el) { var r = el.getBoundingClientRect(); return Math.hypot(r.left + r.width / 2 - ox, r.top + r.height / 2 - oy); }
+        entering.sort(function (p, q) { return dist(p) - dist(q); });
+        var step = entering.length > 1 ? Math.min(STAGGER, STAGGER_MAX / (entering.length - 1)) : 0;
+        entering.forEach(function (el, i) {
+          el.style.visibility = "";
+          el.animate([{ opacity: FROM, transform: "translateY(" + SHIFT + "px)" }, { opacity: 1, transform: "none" }], { duration: DUR, easing: EASE, delay: i * step, fill: "backwards" });
+        });
+      });
+    });
+  }
+  function resetFilters(origin, instant) {
     group = "all"; needs.video = needs.code = false;
     Array.prototype.forEach.call(document.querySelectorAll(".fbtn[data-group]"), function (b) { b.setAttribute("aria-pressed", b.dataset.group === "all" ? "true" : "false"); });
     Array.prototype.forEach.call(document.querySelectorAll(".fbtn[data-need]"), function (b) { b.setAttribute("aria-pressed", "false"); });
-    applyFilters();
+    applyFilters(origin, instant);
   }
   Array.prototype.forEach.call(document.querySelectorAll(".fbtn[data-group]"), function (b) {
     b.addEventListener("click", function () {
+      if (b.getAttribute("aria-pressed") === "true") return;
       group = b.dataset.group;
       Array.prototype.forEach.call(document.querySelectorAll(".fbtn[data-group]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      applyFilters();
+      applyFilters(b);
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll(".fbtn[data-need]"), function (b) {
     b.addEventListener("click", function () {
       needs[b.dataset.need] = !needs[b.dataset.need];
       b.setAttribute("aria-pressed", needs[b.dataset.need] ? "true" : "false");
-      applyFilters();
+      applyFilters(b);
     });
   });
-  document.getElementById("resetFilters").addEventListener("click", resetFilters);
+  document.getElementById("resetFilters").addEventListener("click", function () {
+    // the button leaves with the empty state: focus "全部" and start the entrance from there
+    var all = document.querySelector('.fbtn[data-group="all"]');
+    all.focus();
+    resetFilters(all);
+  });
 
   /* ---------- in-page navigation ---------- */
   function goTo(id) {
     var el = document.getElementById(id);
     if (!el) return;
-    if (el.hidden) { resetFilters(); }
+    if (el.hidden) { resetFilters(null, true); }
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
   Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]:not(.skip)'), function (a) {
@@ -1100,6 +1175,23 @@ html[data-motion="paused"] :is([data-loop], [data-loop] *) { animation-play-stat
   }
   markScrollers();
   window.addEventListener("resize", markScrollers);
+
+  /* ---------- Tight Surface ScrollFade: data-more="start end" follows the scroll position ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll(".scroll-fade"), function (wrap) {
+    var box = wrap.firstElementChild;
+    function update() {
+      var max = box.scrollWidth - box.clientWidth, more = [];
+      if (box.scrollLeft > 1) more.push("start");
+      if (box.scrollLeft < max - 1) more.push("end");
+      wrap.setAttribute("data-more", more.join(" "));
+      var stuck = box.querySelector("tr > :first-child");
+      if (stuck && getComputedStyle(stuck).position === "sticky") wrap.style.setProperty("--fade-start", stuck.offsetWidth + 1 + "px");
+    }
+    box.addEventListener("scroll", update, { passive: true });
+    // the table inside is observed too: its width changes when the fonts arrive, the frame's does not
+    if (window.ResizeObserver) { var ro = new ResizeObserver(update); ro.observe(box); if (box.firstElementChild) ro.observe(box.firstElementChild); }
+    update();
+  });
   window.addEventListener("load", markScrollers);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(markScrollers);
 })();
